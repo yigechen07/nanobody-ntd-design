@@ -1,0 +1,4 @@
+axis,positive_7R98_B6,negative_1MEL_VHH,passers_above_pos,passers_above_neg,source
+nativeness (AbNatiV VHH),0.811687,0.787473,0,3,local AbNatiV 2.0.9 (anchor reproduced exactly)
+"thermostability (NanoMelt Tm, C)",62.94,64.88,8,3,local NanoMelt 1.5.0 (anchor reproduced exactly)
+solubility (CamSol intrinsic),0.45,0.422624,8,8,CamSol webserver; negative control run by user

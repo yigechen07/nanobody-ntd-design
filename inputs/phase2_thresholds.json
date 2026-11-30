@@ -1,0 +1,104 @@
+{
+  "_comment": "PRE-REGISTERED Phase 2/3 pass criteria. Committed before any design results exist (Phase 0 item 4). Do not edit after designs are generated; add a new versioned file instead.",
+  "committed_utc": "2026-11-14T19:10:56Z",
+  "target": {
+    "pdb": "phase2_target_NTD.pdb",
+    "chain": "A",
+    "numbering": "Phase-1 local (4-131)",
+    "source": "results/02_chain_A/JFBG_cleaned_chains_A.pdb"
+  },
+  "contact_definition": {
+    "criterion": "minimum heavy-atom distance between binder and target residue",
+    "cutoff_angstrom": 4.5,
+    "note": "identical to the cutoff used to build the Phase 1 epitope map"
+  },
+  "epitope": {
+    "target_site": {
+      "name": "cluster 1 - VHH/sdAb site",
+      "hotspots_local": [
+        9,
+        31,
+        33,
+        34,
+        114,
+        117
+      ],
+      "hotspots_native": [
+        52,
+        74,
+        76,
+        77,
+        157,
+        160
+      ],
+      "residues_aa": [
+        "W",
+        "I",
+        "T",
+        "N",
+        "I",
+        "Q"
+      ]
+    },
+    "decoy_site": {
+      "name": "cluster 2 - Fab consensus site",
+      "core_local": [
+        25,
+        26,
+        38,
+        41,
+        70,
+        71,
+        76,
+        77,
+        79,
+        80,
+        81,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        101
+      ]
+    }
+  },
+  "primary_endpoint": {
+    "name": "epitope_recovery",
+    "definition": "fraction of the 6 cluster-1 hotspot residues contacted by the designed binder",
+    "pass_min": 0.667,
+    "pass_min_rationale": "at least 4 of 6 hotspots; 3/6 is achievable by a binder merely landing on the correct face"
+  },
+  "selectivity_endpoint": {
+    "name": "decoy_contact_fraction",
+    "definition": "fraction of the 21 cluster-2 core residues contacted by the designed binder",
+    "pass_max": 0.1,
+    "note": "recorded separately from the primary endpoint, never summed into it"
+  },
+  "secondary_confidence": {
+    "_comment": "Applied to the INDEPENDENT refolds only. RF2 is RFantibody's own filter and cannot also be the verdict. These are gates, not the primary endpoint.",
+    "iptm_min": 0.5,
+    "binder_plddt_min": 70.0,
+    "interface_pae_max_angstrom": 15.0,
+    "independent_predictors": [
+      "boltz2",
+      "openfold3",
+      "protenix"
+    ],
+    "min_predictors_passing": 2
+  },
+  "design_run": {
+    "framework": "7R98 chain E (nanobody B6), HLT-formatted",
+    "design_loops": "H1:7,H2:6,H3:5-13",
+    "hotspots_arg": "A9,A31,A33,A34,A114,A117",
+    "num_designs_planned": 1000,
+    "seqs_per_backbone": 4,
+    "mpnn_temperature": 0.2,
+    "rf2_recycles": 10
+  },
+  "known_leakage_risk": "7R98 and the other NTD complexes predate RF2/RFantibody and Boltz-2 training cutoffs. This is a RETROSPECTIVE benchmark, not a blind one; state this in the writeup."
+}
